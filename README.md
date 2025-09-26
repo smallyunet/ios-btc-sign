@@ -59,3 +59,4 @@ Call the signer from anywhere in the app:
   - Verify UTXO `txid`, `vout`, and `scriptpubkey` are correct. `txid` should be big-endian as hex; the code flips it internally per Bitcoin’s little-endian outpoint.
 - Linker or architecture errors on simulator:
   - Try building for a physical device or update to an xcframework release that includes simulator slices.
+# ios-btc-sign
