@@ -100,11 +100,17 @@ func signBTC_Testnet_P2WPKH(
     // Use Bitcoin coin type; testnet is handled by HRP/derivation, there is no CoinType.bitcoinTestnet
     let privateKey = wallet.getKey(coin: .bitcoin, derivationPath: derivationPath)
 
-    // 2) Derive a Testnet bech32 address for change when none provided
-    let pubKey = privateKey.getPublicKeySecp256k1(compressed: true)
-    // Build a bech32 address with testnet HRP "tb"
-    let derivedAddr = AnyAddress(publicKey: pubKey, coin: .bitcoin, hrp: "tb").description
-    let changeAddr = overrideChangeAddress ?? derivedAddr
+    // 2) Derive a Testnet bech32 address for change when none provided (only needed if not using max amount)
+    let changeAddr: String
+    if useMaxAmount {
+        // When using max amount, no change address is needed (all funds go to recipient)
+        changeAddr = ""
+    } else {
+        let pubKey = privateKey.getPublicKeySecp256k1(compressed: true)
+        // Build a bech32 address with testnet HRP "tb"
+        let derivedAddr = AnyAddress(publicKey: pubKey, coin: .bitcoin, hrp: "tb").description
+        changeAddr = overrideChangeAddress ?? derivedAddr
+    }
 
     // 3) Build signing input
     var input = BitcoinSigningInput.with {
@@ -112,7 +118,9 @@ func signBTC_Testnet_P2WPKH(
         $0.amount = useMaxAmount ? 0 : amountSats
         $0.byteFee = byteFee
         $0.toAddress = toAddress
-        $0.changeAddress = changeAddr
+        if !changeAddr.isEmpty {
+            $0.changeAddress = changeAddr
+        }
         if useMaxAmount { $0.useMaxAmount = true }
     }
 
