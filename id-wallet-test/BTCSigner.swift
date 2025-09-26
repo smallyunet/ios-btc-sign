@@ -12,6 +12,10 @@ import Foundation
 import WalletCore
 #endif
 
+#if canImport(SwiftProtobuf)
+import SwiftProtobuf
+#endif
+
 // Expose whether WalletCore is available so the UI can provide clearer guidance
 #if canImport(WalletCore)
 let WalletCoreAvailable = true
@@ -93,19 +97,18 @@ func signBTC_Testnet_P2WPKH(
         print("Wallet creation failed"); return nil
     }
     // Derive private key from provided derivation path
-    // Use bitcoinTestnet for clarity (curve is the same, but avoids confusion)
-    guard let privateKey = wallet.getKey(coin: .bitcoinTestnet, derivationPath: derivationPath) else {
-        print("Private key derivation failed"); return nil
-    }
+    // Use Bitcoin coin type; testnet is handled by HRP/derivation, there is no CoinType.bitcoinTestnet
+    let privateKey = wallet.getKey(coin: .bitcoin, derivationPath: derivationPath)
 
     // 2) Derive a Testnet bech32 address for change when none provided
     let pubKey = privateKey.getPublicKeySecp256k1(compressed: true)
-    let derivedAddr = AnyAddress(publicKey: pubKey, coin: .bitcoinTestnet).description
+    // Build a bech32 address with testnet HRP "tb"
+    let derivedAddr = AnyAddress(publicKey: pubKey, coin: .bitcoin, hrp: "tb").description
     let changeAddr = overrideChangeAddress ?? derivedAddr
 
     // 3) Build signing input
     var input = BitcoinSigningInput.with {
-        $0.hashType = BitcoinScript.hashTypeForCoin(coinType: .bitcoinTestnet) // SIGHASH_ALL
+        $0.hashType = BitcoinScript.hashTypeForCoin(coinType: .bitcoin) // SIGHASH_ALL
         $0.amount = useMaxAmount ? 0 : amountSats
         $0.byteFee = byteFee
         $0.toAddress = toAddress
@@ -138,8 +141,8 @@ func signBTC_Testnet_P2WPKH(
     // 4) Add private key (single-sig)
     input.privateKey.append(privateKey.data)
 
-    // 5) Sign for Testnet
-    let output: BitcoinSigningOutput = AnySigner.sign(input: input, coin: .bitcoinTestnet)
+    // 5) Sign (format is same for mainnet/testnet)
+    let output: BitcoinSigningOutput = AnySigner.sign(input: input, coin: .bitcoin)
 
     if !output.errorMessage.isEmpty {
         print("sign error: \(output.errorMessage)")

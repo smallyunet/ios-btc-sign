@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		93B61FB32E867FB3001E014B /* WalletCore in Frameworks */ = {isa = PBXBuildFile; productRef = 93B61FB22E867FB3001E014B /* WalletCore */; };
+		93B61FB52E867FB3001E014B /* WalletCoreSwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = 93B61FB42E867FB3001E014B /* WalletCoreSwiftProtobuf */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		93B61F912E8672C6001E014B /* id-wallet-test.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "id-wallet-test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				93B61FB32E867FB3001E014B /* WalletCore in Frameworks */,
+				93B61FB52E867FB3001E014B /* WalletCoreSwiftProtobuf in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = "id-wallet-test";
 			packageProductDependencies = (
+				93B61FB22E867FB3001E014B /* WalletCore */,
+				93B61FB42E867FB3001E014B /* WalletCoreSwiftProtobuf */,
 			);
 			productName = "id-wallet-test";
 			productReference = 93B61F912E8672C6001E014B /* id-wallet-test.app */;
@@ -94,6 +103,9 @@
 			);
 			mainGroup = 93B61F882E8672C6001E014B;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				93B61FB12E867FB3001E014B /* XCRemoteSwiftPackageReference "wallet-core" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 93B61F922E8672C6001E014B /* Products */;
 			projectDirPath = "";
@@ -328,6 +340,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		93B61FB12E867FB3001E014B /* XCRemoteSwiftPackageReference "wallet-core" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/trustwallet/wallet-core";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.3.11;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		93B61FB22E867FB3001E014B /* WalletCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 93B61FB12E867FB3001E014B /* XCRemoteSwiftPackageReference "wallet-core" */;
+			productName = WalletCore;
+		};
+		93B61FB42E867FB3001E014B /* WalletCoreSwiftProtobuf */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 93B61FB12E867FB3001E014B /* XCRemoteSwiftPackageReference "wallet-core" */;
+			productName = WalletCoreSwiftProtobuf;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 93B61F892E8672C6001E014B /* Project object */;
 }
